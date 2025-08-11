@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comunica ADS</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="main-header">
+            <h1>Comunica ADS</h1>
+                </div>
+
+        <div class="filters-bar">
+            <div class="filter-item">
+                <label for="adAccountSelect">Conta:</label>
+                <select id="adAccountSelect"></select>
+                </div>
+            <div class="filter-item">
+                <label for="searchInput">Buscar:</label>
+                <input type="text" id="searchInput" placeholder="Nome da campanha...">
+                </div>
+            <div class="filter-item">
+                <label for="statusSelect">Status:</label>
+                <select id="statusSelect">
+                    <option value="all" selected>Todos</option>
+                        <option value="ACTIVE">Ativo</option>
+                        <option value="PAUSED">Pausado</option>
+                    <option value="ARCHIVED">Arquivado</option>
+                        <option value="DELETED">Deletado</option>
+                    </select>
+                </div>
+            <div class="filter-item">
+                <label for="startDate">De:</label>
+                <input type="date" id="startDate">
+                </div>
+            <div class="filter-item">
+                <label for="endDate">Até:</label>
+                <input type="date" id="endDate">
+            </div>
+            <div class="filter-item">
+                 <button id="fetchDataBtn" class="btn btn-primary">Atualizar</button>
+            </div>
+            <div class="filter-item">
+                <button id="showChartsBtn" class="btn btn-secondary">Mostrar Gráficos</button>
+            </div>
+        </div>
+
+        <div id="notification" style="display: none;"></div>
+        <div id="loading" class="loading" style="display: none;">Carregando dados...</div>
+        
+        <div class="table-container">
+            <table class="campaigns-table">
+                <thead>
+                    <tr>
+                        <th>CAMPANHA</th>
+                        <th>STATUS</th>
+                        <th>CONVERSAS</th>
+                        <th>VALOR GASTO (R$)</th>
+                        <th>IMPRESSÕES</th>
+                        <th>ALCANCE</th>
+                        <th>CPM (R$)</th>
+                        <th>CUSTO POR CONVERSA (R$)</th>
+                        <th>ROAS</th>
+                        <th>AÇÕES</th>
+                    </tr>
+                </thead>
+                <tbody id="campaignsTableBody"></tbody>
+                <tfoot id="campaignsTableFooter" style="display: none;">
+                    <tr>
+                        <td><strong>TOTAIS</strong></td>
+                        <td></td>
+                        <td id="footerTotalConversations"></td>
+                        <td id="footerTotalSpend"></td>
+                        <td id="footerTotalImpressions"></td>
+                        <td id="footerTotalReach"></td>
+                        <td id="footerAvgCpm"></td>
+                        <td id="footerAvgCostPerConv"></td>
+                        <td id="footerAvgRoas"></td>
+                        <td></td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+        
+        <div id="chartsSection" class="charts-section" style="display: none;">
+             <div class="chart-container">
+                <h3 class="chart-title">Gasto por Campanha</h3>
+                <canvas id="chartSpend"></canvas>
+            </div>
+            <div class="chart-container">
+                <h3 class="chart-title">Distribuição por Status</h3>
+                <canvas id="chartStatus"></canvas>
+            </div>
+            <div class="chart-container">
+                <h3 class="chart-title">Top 5 Campanhas por CPM</h3>
+                <canvas id="chartCpm"></canvas>
+            </div>
+            <div class="chart-container">
+                <h3 class="chart-title">Top 5 Custo por Conversa</h3>
+                <canvas id="chartCostPerConv"></canvas>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html> 
